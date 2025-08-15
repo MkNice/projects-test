@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { ProjectStoreService } from '../../../../core/store/project.store.service';
-import { ProjectStatus } from '../../../../shared/models/project.interface';
 import { RouterModule } from '@angular/router';
+import { PageFacade } from '../../../../core/facade/page.facade';
 
 @Component({
   selector: 'app-projects',
@@ -11,11 +10,6 @@ import { RouterModule } from '@angular/router';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ProjectsComponent {
-  private store = inject(ProjectStoreService);
-
-  public projects = this.store.filteredProjects;
-
-  public changeStatus(id: number, status: ProjectStatus): void {
-    this.store.updateStatus(id, status);
-  }
+  private readonly facade = inject(PageFacade);
+  public readonly projects = this.facade.list.bind(this.facade);
 }

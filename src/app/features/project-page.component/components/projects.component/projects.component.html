@@ -1,16 +1,20 @@
-<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 p-6">
-  @for (project of projects(); track project.id) {
-    <div [routerLink]="['/projects', project.id]" class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow rounded-xl p-5">
-      <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">{{ project.name }}</h3>
-      <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">
-        <span class="font-medium">Owner:</span> {{ project.owner }}
-      </p>
-      <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">
-        <span class="font-medium">Deadline:</span> {{ project.deadline }}
-      </p>
-      <p class="text-sm">
-        <span class="font-medium">Status:</span> {{ project.status }}
-      </p>
-    </div>
+<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+  @for (p of projects(); track p.id) {
+    <article class="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900
+                    p-5 shadow hover:shadow-md transition">
+      <a [routerLink]="['/projects', p.id]" class="block">
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">{{ p.name }}</h3>
+        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          <span class="font-medium">Owner:</span> {{ p.owner }}
+        </p>
+        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+          <span class="font-medium">Deadline:</span> {{ p.deadline }}
+        </p>
+        <p class="mt-3 text-xs inline-flex px-2 py-0.5 rounded-full
+                  bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200">
+          {{ p.status }}
+        </p>
+      </a>
+    </article>
   }
 </div>

@@ -3,6 +3,7 @@ import { CdkDropListGroup } from '@angular/cdk/drag-drop';
 import { TaskStoreService } from '../../core/store/task.store.service';
 import { TaskStatus } from '../../shared/models/task.interface';
 import { KanbanColumnComponent } from './components/kanban-column.component/kanban-column.component';
+import { PageFacade } from '../../core/facade/page.facade';
 
 @Component({
   selector: 'app-kanban',
@@ -12,21 +13,16 @@ import { KanbanColumnComponent } from './components/kanban-column.component/kanb
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class KanbanComponent {
-  private readonly store = inject(TaskStoreService);
+  private readonly facade = inject(PageFacade);
 
-  public readonly projectId = input<string>('', { alias: 'id' });
+  public readonly id = input.required<string>({ alias: 'id' });
 
-  public readonly cols = this.store.kanbanColumns(() => this.projectId());
+  public readonly cols = this.facade.columns(() => this.id());
 
-  public move(id: string, status: TaskStatus): void {
-    this.store.moveTask(id, status);
-  }
+  public addQuick(title: string): void { this.facade.addTaskQuick(this.id(), title); }
+  public move(id: string, s: TaskStatus): void { this.facade.moveTask(id, s); }
 
-  public addQuick(title: string): void {
-    this.store.addQuick(this.projectId(), title);
-  }
-
-  public connectedTo(id: string): string[] {
-    return this.cols.filter(c => c.id !== id).map(c => c.id);
+  public connectedTo(listId: string): string[] {
+    return this.cols.filter(c => c.id !== listId).map(c => c.id);
   }
 }

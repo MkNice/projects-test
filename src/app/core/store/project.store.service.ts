@@ -48,6 +48,9 @@ export class ProjectStoreService {
       return matchesQuery && matchesStatus;
     });
   });
+  
+  public hydrate(projects: IProject[]): void { this._projects.set(projects); }
+
 
   public addProject(project: IProject): void {
     this._projects.update((projects: IProject[]) => [
@@ -62,12 +65,9 @@ export class ProjectStoreService {
     );
   }
 
-  public updateStatus(id: number, status: ProjectStatus): void {
-    this._projects.update((projects: IProject[]) =>
-      projects.map((proj: IProject) =>
-        proj.id === id ? { ...proj, status } : proj
-      )
-    );
+  public updateStatus(id: string, status: ProjectStatus): void {
+    const numericId = Number(id);
+    this._projects.update(list => list.map(p => p.id === numericId ? { ...p, status } : p));
   }
 
   public setSearchQuery(query: string): void {

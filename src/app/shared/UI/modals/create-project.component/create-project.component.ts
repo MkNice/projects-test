@@ -18,7 +18,7 @@ export class CreateProjectComponent {
     name: ['', Validators.required],
     owner: ['', Validators.required],
     deadline: ['', Validators.required],
-    status: ['active', Validators.required]
+    status: ['Active', Validators.required]
   });
 
   public close(): void {

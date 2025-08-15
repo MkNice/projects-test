@@ -7,3 +7,6 @@ export interface IProject {
 }
 
 export type ProjectStatus = 'Active' | 'Completed' | 'Archived';
+export type ProjectRtEvent =
+  | { type: 'add'; payload: Omit<IProject, 'id'> }
+  | { type: 'status'; id: string; status: ProjectStatus };

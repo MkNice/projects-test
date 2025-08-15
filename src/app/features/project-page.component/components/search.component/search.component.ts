@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { ProjectStoreService } from '../../../../core/store/project.store.service';
+import { PageFacade } from '../../../../core/facade/page.facade';
 
 @Component({
   selector: 'app-search',
@@ -9,10 +9,10 @@ import { ProjectStoreService } from '../../../../core/store/project.store.servic
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class SearchComponent {
-  private readonly store = inject(ProjectStoreService);
+  private readonly facade = inject(PageFacade);
 
   public onSearch(event: Event): void {
     const input = event.target as HTMLInputElement;
-    this.store.setSearchQuery(input.value);
+    this.facade.setSearch(input.value);
   }
 }

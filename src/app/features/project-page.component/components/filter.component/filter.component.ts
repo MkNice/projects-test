@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { ProjectStoreService } from '../../../../core/store/project.store.service';
 import { ProjectStatus } from '../../../../shared/models/project.interface';
+import { PageFacade } from '../../../../core/facade/page.facade';
 
 @Component({
   selector: 'app-filter',
@@ -10,7 +10,8 @@ import { ProjectStatus } from '../../../../shared/models/project.interface';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class FilterComponent {
-  private readonly store = inject(ProjectStoreService);
+  private readonly facade = inject(PageFacade);
+
 
   public readonly statuses: (ProjectStatus | 'All')[] = [
     'All',
@@ -20,6 +21,6 @@ export class FilterComponent {
   ];
 
   public onFilterChange(status: ProjectStatus | 'All'): void {
-    this.store.setStatusFilter(status);
+    this.facade.setStatus(status);
   }
 }
