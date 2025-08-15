@@ -1,59 +1,47 @@
 # ProjectsTest
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.1.4.
+Небольшое демо на **Angular 20** с Tailwind, сигнал-сторами и Kanban-доской. Есть список проектов, детали проекта и задачи по колонкам. Данные хранятся в `localStorage`, обновления имитируются WS-моками.
+Что есть
 
-## Development server
+Список проектов: поиск + фильтр по статусу.
 
-To start a local development server, run:
+Детали проекта: имя/владелец/дедлайн/статус + переход в Kanban.
 
-```bash
-ng serve
-```
+Kanban (CDK Drag&Drop): todo / in-progress / done, быстрое добавление задачи.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Тёмная тема (Tailwind dark:), переключатель темы в UI.
 
-## Code scaffolding
+Персист в localStorage, первый запуск — сид из моков.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Маршруты
+/projects
+/projects/:id
+/projects/:id/kanban
 
-```bash
-ng generate component component-name
-```
+Данные и персист
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Ключи: projects:v1, tasks:v1.
 
-```bash
-ng generate --help
-```
+Моки: src/app/core/mocks/projects.mocks.ts, src/app/core/mocks/tasks.mocks.ts.
 
-## Building
+Сбросить состояние: удалить ключи из localStorage.
 
-To build the project run:
+Отключить WS-моки: закомментировать ws.start() в
 
-```bash
-ng build
-```
+src/app/core/facade/projects.facade.ts
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+src/app/core/facade/tasks.facade.ts
 
-## Running unit tests
+Инициализация фасадов
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+Включено через provideEnvironmentInitializer:
 
-```bash
-ng test
-```
+// app.config.ts
+provideEnvironmentInitializer(() => inject(PageFacade).init());
 
-## Running end-to-end tests
+Технологии
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Angular 20 (@if, @for), Tailwind CSS, Angular CDK Drag&Drop, Signals (без NgRx), фасады (ProjectsFacade, TasksFacade, PageFacade).
 
 ## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+https://refactoring.guru/ru/design-patterns/facade
