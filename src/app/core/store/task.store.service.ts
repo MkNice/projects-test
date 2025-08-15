@@ -5,15 +5,15 @@ import { KanbanColumnVM } from '../../shared/models/kanban.interface';
 @Injectable({ providedIn: 'root' })
 export class TaskStoreService {
   private readonly _tasks = signal<ITask[]>([
-    { id: 't1', projectId: '1', title: 'Spec',  status: 'todo' },
-    { id: 't2', projectId: '1', title: 'UI',    status: 'in-progress' },
+    { id: 't1', projectId: '1', title: 'Spec', status: 'todo' },
+    { id: 't2', projectId: '1', title: 'UI', status: 'in-progress' },
     { id: 't3', projectId: '1', title: 'Tests', status: 'done' },
   ]);
 
-  public readonly columnDefs: ReadonlyArray<{ id: string; title: string; status: TaskStatus }> = [
-    { id: 'todo',         title: 'To Do',       status: 'todo' },
-    { id: 'in-progress',  title: 'In Progress', status: 'in-progress' },
-    { id: 'done',         title: 'Done',        status: 'done' },
+  public readonly columnDefs: ReadonlyArray<Omit<KanbanColumnVM, 'items'>> = [
+    { id: 'todo', title: 'To Do', status: 'todo' },
+    { id: 'in-progress', title: 'In Progress', status: 'in-progress' },
+    { id: 'done', title: 'Done', status: 'done' },
   ] as const;
 
   public kanbanColumns(projectId: () => string): ReadonlyArray<KanbanColumnVM> {
@@ -44,8 +44,4 @@ export class TaskStoreService {
   public removeTask(id: string): void {
     this._tasks.update(list => list.filter(t => t.id !== id));
   }
-
-  private readonly _log = effect(() => {
-    console.debug('Tasks:', this._tasks());
-  });
 }

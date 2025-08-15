@@ -49,11 +49,6 @@ export class ProjectStoreService {
     });
   });
 
-
-  // private readonly _logEffect = effect(() => {
-  //   console.log('Filtered projects updated:', this.filteredProjects());
-  // });
-
   public addProject(project: IProject): void {
     this._projects.update((projects: IProject[]) => [
       ...projects,
