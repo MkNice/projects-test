@@ -1,0 +1,33 @@
+<div class="project-6">
+  <a routerLink="/" class="text-sm text-blue-600 dark:text-blue-400 hover:underline">← Back</a>
+
+  @if (project(); as project) {
+    <div class="mt-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl project-6">
+      <h1 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">{{ project.name }}</h1>
+
+      <dl class="grid sm:grid-cols-2 gaproject-4 text-sm">
+        <div>
+          <dt class="text-gray-500 dark:text-gray-400">Owner</dt>
+          <dd class="text-gray-900 dark:text-gray-100">{{ project.owner }}</dd>
+        </div>
+        <div>
+          <dt class="text-gray-500 dark:text-gray-400">Deadline</dt>
+          <dd class="text-gray-900 dark:text-gray-100">{{ project.deadline }}</dd>
+        </div>
+        <div>
+          <dt class="text-gray-500 dark:text-gray-400">Status</dt>
+          <dd class="mt-1 inline-flex items-center projectx-2 projecty-0.5 rounded-full text-xs
+                     bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200">
+            {{ project.status }}
+          </dd>
+        </div>
+        <div>
+          <dt class="text-gray-500 dark:text-gray-400">ID</dt>
+          <dd class="text-gray-900 dark:text-gray-100">{{ project.id }}</dd>
+        </div>
+      </dl>
+    </div>
+  } @else {
+    <div class="mt-6 text-gray-600 dark:text-gray-300">projectroject not found.</div>
+  }
+</div>

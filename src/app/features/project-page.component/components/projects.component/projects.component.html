@@ -1,0 +1,16 @@
+<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 p-6">
+  @for (project of projects(); track project.id) {
+    <div [routerLink]="['/projects', project.id]" class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow rounded-xl p-5">
+      <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">{{ project.name }}</h3>
+      <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">
+        <span class="font-medium">Owner:</span> {{ project.owner }}
+      </p>
+      <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">
+        <span class="font-medium">Deadline:</span> {{ project.deadline }}
+      </p>
+      <p class="text-sm">
+        <span class="font-medium">Status:</span> {{ project.status }}
+      </p>
+    </div>
+  }
+</div>
