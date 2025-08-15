@@ -9,6 +9,10 @@ export const routes: Routes = [{
     loadComponent: () => import('./features/project-page.component/components/project-details.component/project-details.component').then(m => m.ProjectDetailsComponent)
 },
 {
+    path: 'projects/:id/kanban',
+    loadComponent: () => import('./features/kanban.component/kanban.component').then(m => m.KanbanComponent)
+},
+{
     path: '',
     redirectTo: 'projects',
     pathMatch: 'full'

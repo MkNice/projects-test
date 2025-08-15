@@ -1,33 +1,60 @@
-<div class="project-6">
-  <a routerLink="/" class="text-sm text-blue-600 dark:text-blue-400 hover:underline">← Back</a>
+<div class="px-4 py-6 max-w-4xl mx-auto">
+  <button (click)="goBack()"
+          class="inline-flex items-center gap-2 text-sm px-3 py-1.5 rounded-md
+                 bg-transparent text-blue-600 dark:text-blue-400
+                 hover:bg-blue-50 dark:hover:bg-gray-800 transition">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+         stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+    </svg>
+    Back
+  </button>
 
-  @if (project(); as project) {
-    <div class="mt-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl project-6">
-      <h1 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">{{ project.name }}</h1>
+  @if (project(); as p) {
+    <div class="mt-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700
+                rounded-2xl shadow p-6 sm:p-8">
 
-      <dl class="grid sm:grid-cols-2 gaproject-4 text-sm">
+      <div class="mb-6 flex items-center justify-between gap-3">
+        <h1 class="text-2xl font-semibold text-gray-900 dark:text-gray-100">
+          {{ p.name }}
+        </h1>
+
+        <a [routerLink]="['/projects', p.id, 'kanban']"
+           class="inline-flex items-center gap-2 px-3 py-2 rounded-lg font-medium
+                  bg-indigo-600 hover:bg-indigo-700 text-white
+                  dark:bg-indigo-500 dark:hover:bg-indigo-600 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+               viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M3 4h6v16H3V4zm12 0h6v16h-6V4zM9 4h6v16H9V4z"/>
+          </svg>
+          Kanban
+        </a>
+      </div>
+
+      <dl class="grid sm:grid-cols-2 gap-6 text-sm">
         <div>
           <dt class="text-gray-500 dark:text-gray-400">Owner</dt>
-          <dd class="text-gray-900 dark:text-gray-100">{{ project.owner }}</dd>
+          <dd class="mt-1 text-gray-900 dark:text-gray-100">{{ p.owner }}</dd>
         </div>
         <div>
           <dt class="text-gray-500 dark:text-gray-400">Deadline</dt>
-          <dd class="text-gray-900 dark:text-gray-100">{{ project.deadline }}</dd>
+          <dd class="mt-1 text-gray-900 dark:text-gray-100">{{ p.deadline }}</dd>
         </div>
         <div>
           <dt class="text-gray-500 dark:text-gray-400">Status</dt>
-          <dd class="mt-1 inline-flex items-center projectx-2 projecty-0.5 rounded-full text-xs
+          <dd class="mt-2 inline-flex items-center px-2 py-0.5 rounded-full text-xs
                      bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200">
-            {{ project.status }}
+            {{ p.status }}
           </dd>
         </div>
         <div>
           <dt class="text-gray-500 dark:text-gray-400">ID</dt>
-          <dd class="text-gray-900 dark:text-gray-100">{{ project.id }}</dd>
+          <dd class="mt-1 text-gray-900 dark:text-gray-100">{{ p.id }}</dd>
         </div>
       </dl>
     </div>
   } @else {
-    <div class="mt-6 text-gray-600 dark:text-gray-300">projectroject not found.</div>
+    <div class="mt-8 text-gray-600 dark:text-gray-300">Project not found.</div>
   }
 </div>
